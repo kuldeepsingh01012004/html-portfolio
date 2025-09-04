@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉 My Birthday – You're Invited!</title>
+  <meta name="description" content="A delightful single‑page invitation to introduce my birthday." />
+  <style>
+    :root{
+      --bg: #0f1226;
+      --card: #171a36;
+      --text: #ecf1ff;
+      --muted: #c6c9ff;
+      --accent1: #7c5cff;
+      --accent2: #00d4ff;
+      --accent3: #ff6ec7;
+      --ring: #a7b3ff55;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 0%, #1b2248 0%, transparent 60%),
+        radial-gradient(1000px 500px at 90% 10%, #0a2e47 0%, transparent 55%),
+        linear-gradient(160deg, #0a0c1f, #0f1226);
+    }
+    a{color:inherit}
+
+    /* Layout */
+    .container{max-width:1100px; margin:0 auto; padding:24px;}
+    .hero{min-height:72dvh; display:grid; place-items:center; position:relative; overflow:hidden}
+    .hero-inner{width:100%; display:grid; gap:18px; align-items:center; grid-template-columns:1.2fr .8fr}
+    @media (max-width:900px){
+      .hero-inner{grid-template-columns:1fr; text-align:center}
+    }
+
+    /* Card */
+    .card{background:linear-gradient(180deg, #1a1f46 0%, #121433 100%); border:1px solid #2a2f60; border-radius:var(--radius); box-shadow: var(--shadow)}
+    .pad-lg{padding:28px}
+
+    /* Fancy heading */
+    .title{font-weight:800; line-height:1.05; letter-spacing:-.02em; font-size: clamp(36px, 5vw, 60px)}
+    .title .grad{background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .subtitle{color:var(--muted); font-size: clamp(16px, 2.2vw, 18px)}
+
+    /* Badge row */
+    .badges{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-start}
+    .badge{background:#121433; border:1px solid #2a2f60; padding:8px 12px; border-radius:999px; display:inline-flex; align-items:center; gap:8px}
+    .dot{width:8px; height:8px; border-radius:999px; display:inline-block}
+
+    /* Right photo */
+    .photo{position:relative; isolation:isolate}
+    .photo .frame{aspect-ratio: 4 / 5; border-radius: 24px; overflow:hidden; border:1px solid #2a2f60; box-shadow: var(--shadow)}
+    .photo img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.1) contrast(1.02)}
+    .photo .glow{position:absolute; inset:auto auto -40px -40px; width:180px; height:180px; background:radial-gradient(circle at 30% 30%, var(--accent2), transparent 60%); filter:blur(24px); opacity:.6; z-index:-1}
+
+    /* CTA Row */
+    .cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:6px}
+    .btn{cursor:pointer; border:none; border-radius:14px; padding:14px 18px; font-weight:700; letter-spacing:.2px; transition:.25s transform, .25s filter, .25s background-color; outline: none}
+    .btn:focus{box-shadow:0 0 0 6px var(--ring)}
+    .btn-primary{background:linear-gradient(90deg, var(--accent1), var(--accent2)); color:#0b0f25}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-ghost{background:#0f1226; border:1px solid #2a2f60; color:var(--text)}
+    .btn-ghost:hover{transform:translateY(-2px); filter:brightness(1.1)}
+
+    /* Sections */
+    section{scroll-margin-top:80px}
+    .section{margin:64px 0}
+    .grid{display:grid; gap:18px}
+    .grid-3{grid-template-columns: repeat(3, 1fr)}
+    .grid-2{grid-template-columns: repeat(2, 1fr)}
+    @media (max-width:900px){.grid-3,.grid-2{grid-template-columns: 1fr}}
+
+    .tile{background:rgba(255,255,255,.03); border:1px solid #2a2f60; border-radius:var(--radius); padding:20px}
+    .tile h3{margin:0 0 4px}
+    .muted{color:var(--muted)}
+
+    /* Floating balloons animation */
+    .balloons{pointer-events:none; position:absolute; inset:0; overflow:hidden; z-index:0}
+    .balloon{position:absolute; bottom:-120px; width:24px; aspect-ratio:1/1.2; background: radial-gradient(circle at 30% 30%, #fff, #ddd 40%, #bbb 60%, #888); border-radius:50%; opacity:.25; animation: float 18s linear infinite; filter: blur(1px)}
+    .balloon:nth-child(odd){animation-duration: 22s}
+    @keyframes float{ to{ transform: translateY(-120vh) translateX(10vw) rotate(20deg); } }
+
+    /* Footer */
+    footer{color:#9aa3d3; text-align:center; padding:32px 0 60px}
+
+    /* Countdown */
+    .countdown{display:flex; gap:10px; flex-wrap:wrap}
+    .timebox{min-width:92px; text-align:center; background:#0d1128; border:1px solid #283068; border-radius:14px; padding:14px}
+    .timebox .num{font-size:28px; font-weight:800}
+
+    /* Small helpers */
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+  <div class="hero container">
+    <!-- Decorative balloons -->
+    <div class="balloons" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="card pad-lg" style="z-index:1">
+        <div class="badges" aria-hidden="true">
+          <span class="badge"><span class="dot" style="background:var(--accent1)"></span> Save the Date</span>
+          <span class="badge"><span class="dot" style="background:var(--accent2)"></span> Cake • Music • Friends</span>
+          <span class="badge"><span class="dot" style="background:var(--accent3)"></span> Dress: Smart Casual</span>
+        </div>
+        <h1 class="title">Hi, I'm <span class="grad">KULDEEP SINGH</span> — and it's my birthday! 🎂</h1>
+        <p class="subtitle">You're invited to celebrate with me. Scroll for plan, place, and RSVP. Bring your best vibes ✨</p>
+
+        <div class="countdown" role="group" aria-label="Countdown to birthday">
+          <div class="timebox"><div class="num" id="days">—</div><div class="lbl">Days</div></div>
+          <div class="timebox"><div class="num" id="hours">—</div><div class="lbl">Hours</div></div>
+          <div class="timebox"><div class="num" id="mins">—</div><div class="lbl">Minutes</div></div>
+          <div class="timebox"><div class="num" id="secs">—</div><div class="lbl">Seconds</div></div>
+        </div>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="#details">See Details</a>
+          
+        </div>
+      </div>
+
+      <div class="photo">
+        <div class="frame">
+          <!-- Replace the image below with your own photo URL -->
+          <img src="./KULDEEP.jpg" alt="Party vibes with balloons" />
+        </div>
+        <div class="glow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Details -->
+    <section id="details" class="section grid grid-3">
+      <article class="tile">
+        <h3>📅 When</h3>
+        <p><strong id="dateText"> 1 JANUARY </strong><br><span class="muted">7:00 PM – 10:30 PM</span></p>
+      </article>
+      <article class="tile">
+        <h3>📍 Where</h3>
+        <p><strong>Venue Name</strong><br><span class="muted">Contact me ill send you personal massege</span></p>
+      </article>
+      <article class="tile">
+        <h3>🎁 Gift Idea</h3>
+        <p class="muted">Your presence is the best present! If you'd like, bring a handwritten note 💌</p>
+      </article>
+    </section>
+
+    <!-- Plan -->
+    <section class="section card pad-lg">
+      <h2 class="title" style="font-size:clamp(26px,3.5vw,36px)">The Plan</h2>
+      <div class="grid grid-3">
+        <div class="tile">
+          <h3>Mix & Mingle</h3>
+          <p class="muted">Meet friends, take cute photos, grab a mocktail. Doors open 7 PM.</p>
+        </div>
+        <div class="tile">
+          <h3>Cake Moment</h3>
+          <p class="muted">Sing loud, make a wish, cut the cake around 8:30 PM. 🎂</p>
+        </div>
+        <div class="tile">
+          <h3>Games & Groove</h3>
+          <p class="muted">Light games, a mini dance floor, and vibes till 10:30 PM.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About me -->
+    <section class="section grid grid-2">
+      
+      <div class="tile">
+        <h3>What to Bring</h3>
+        <ul class="muted">
+          <li>Your smile and energy 😄</li>
+          <li>Optional: a small note or doodle</li>
+          <li>Comfy shoes for dancing</li>
+        </ul>
+      </div>
+    </section>
+
+    
+
+  <footer class="container">
+    Made with 💜 — see you at the party!
+  </footer>
+
+  <script>
+    // === 1) EDIT YOUR DATE HERE ===
+    // Use YYYY-MM-DD format. Example: 2025-12-31
+    const BIRTHDAY_DATE = '2026-01-01';
+    const EVENT_TIME = '00:00'; // 24h format (optional)
+
+    // Display pretty date text
+    (function(){
+      try{
+        const dt = new Date(`${BIRTHDAY_DATE}T${EVENT_TIME || '00:00'}:00`);
+        const pretty = dt.toLocaleString(undefined, {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+        const el = document.getElementById('dateText');
+        if (el && !Number.isNaN(dt.getTime())) el.textContent = pretty;
+      }catch(err){/* ignore */}
+    })();
+
+    // === 2) Countdown ===
+    const dEl = document.getElementById('days');
+    const hEl = document.getElementById('hours');
+    const mEl = document.getElementById('mins');
+    const sEl = document.getElementById('secs');
+
+    function tick(){
+      const target = new Date(`${BIRTHDAY_DATE}T${EVENT_TIME || '00:00'}:00`);
+      const now = new Date();
+      const diff = Math.max(0, target - now);
+      const s = Math.floor(diff/1000);
+      const days = Math.floor(s/86400);
+      const hours = Math.floor((s%86400)/3600);
+      const mins = Math.floor((s%3600)/60);
+      const secs = Math.floor(s%60);
+      if(dEl){dEl.textContent = String(days).padStart(2,'0')}
+      if(hEl){hEl.textContent = String(hours).padStart(2,'0')}
+      if(mEl){mEl.textContent = String(mins).padStart(2,'0')}
+      if(sEl){sEl.textContent = String(secs).padStart(2,'0')}
+    }
+    tick(); setInterval(tick, 1000);
+
+    // === 3) Simple RSVP handler (opens email draft) ===
+    
+
+    // === 4) Spawn decorative balloons ===
+    const colors = [
+      'linear-gradient(circle at 30% 30%, #fff1, #fff3 40%, #fff5 60%, #fff7)',
+      'linear-gradient(circle at 30% 30%, #0ff2, #0ff4 40%, #0ff6 60%, #0ff8)',
+      'linear-gradient(circle at 30% 30%, #f0f2, #f0f4 40%, #f0f6 60%, #f0f8)'
+    ];
+    const area = document.querySelector('.balloons');
+    for(let i=0;i<30;i++){
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      b.style.left = Math.random()*100 + 'vw';
+      b.style.animationDelay = (Math.random()*-18)+'s';
+      b.style.background = colors[i%colors.length];
+      b.style.filter = `blur(${Math.random()*2+0.5}px)`;
+      b.style.width = (Math.random()*24+16) + 'px';
+      area.appendChild(b);
+    }
+
+    // === 5) Inputs styling (JS-injected so no extra CSS clutter) ===
+    const style = document.createElement('style');
+    style.textContent = `
+      .input{width:100%; background:#0d1128; border:1px solid #283068; color:var(--text); padding:14px; border-radius:12px; outline:none}
+      .input:focus{box-shadow:0 0 0 6px var(--ring)}
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
